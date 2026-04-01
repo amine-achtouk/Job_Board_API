@@ -1,0 +1,43 @@
+const { isCompanyOwner, isJobOwner, isCompanyRole, isCandidate } = require('../utils/rule')
+const AppError = require('../utils/AppError')
+const catchAsync = require('../utils/catchAsync')
+const companyRepository = require('../repositories/companyRepository')
+const jobRepository = require('../repositories/jobRepository')
+
+const requireCompanyOwner = catchAsync( async (req, res, next) =>{
+    const companyId = req.params.id
+    const userId = req.user.id
+
+    const company = await companyRepository.findCompanyById(companyId)
+    if(!company) throw new AppError('Company not found', 404)
+
+    if(!isCompanyOwner(userId, company)) throw new AppError('Access denied', 403)
+    req.company = company
+    next()
+})
+
+const requireJobOwner = catchAsync( async( req, res, next)=>{
+    const jobId = req.params.jobId
+    const userId = req.user.id
+
+    const job = await jobRepository.findJobById(jobId)
+    if(!job) throw new AppError('Job not found', 404)
+
+    const company = await companyRepository.findCompanyById(job.company)
+    if(!isJobOwner(userId, company)) throw new AppError('Access denied', 403)
+    req.job = job
+    next()
+})
+
+const requireCompanyRole = (req, res, next) => {
+    if(!isCompanyRole(req.user)) return next(new AppError('Access denied', 403))
+    next()
+}
+
+const requireCandidate = (req, res, next) => {
+    if(!isCandidate(req.user)) return next(new AppError('Access denied', 403))
+    next()
+}
+
+
+module.exports = { requireCompanyOwner, requireJobOwner, requireCompanyRole, requireCandidate}
