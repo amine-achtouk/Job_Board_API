@@ -12,7 +12,7 @@ const getApplicationsByJob = catchAsync(async (req, res) => {
 })
 
 const updateApplicationStatus = catchAsync(async (req, res) => {
-    const updatedApplication = await applicationService.updateApplicationStatus(req.params.applicationId, req.body.status)
+    const updatedApplication = await applicationService.updateApplicationStatus(req.params.applicationId, req.application.job req.body.status)
     res.status(200).json({ status: 'success', data: { application: updatedApplication } })
 })
 
