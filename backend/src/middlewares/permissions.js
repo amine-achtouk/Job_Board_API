@@ -55,4 +55,16 @@ const requireApplicationOwner = catchAsync(async (req, res, next) => {
     next()
 })
 
-module.exports = { requireCompanyOwner, requireJobOwner, requireCompanyRole, requireCandidate, requireApplicationOwner}
+const requireOwnApplication = catchAsync(async (req, res, next) => {
+    const application = await applicationRepository.findApplicationById(req.params.applicationId)
+    if (!application) throw new AppError('Application not found', 404)
+
+    if (application.candidate.toString() !== req.user.id) throw new AppError('Access denied', 403)
+
+    req.application = application
+    next()
+})
+
+
+
+module.exports = { requireCompanyOwner, requireJobOwner, requireCompanyRole, requireCandidate, requireApplicationOwner, requireOwnApplication}
