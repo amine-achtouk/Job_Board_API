@@ -8,13 +8,13 @@ const refreshToken = catchAsync(async( req, res) =>{
 })
 
 const registerUser = catchAsync(async (req, res) =>{
-    const { createUser, accessToken, refreshToken } = await authService.registerUser(req.body)
+    const { user, accessToken, refreshToken } = await authService.registerUser(req.body)
     res.cookie('refreshToken', refreshToken,{
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
         maxAge: 7 * 24 * 60 * 60 * 1000
     })
-    res.status(201).json({ success: true, data: { user: createUser ,accessToken}})
+    res.status(201).json({ success: true, data: { user ,accessToken}})
 })
 
 const loginUser = catchAsync(async (req, res) =>{
