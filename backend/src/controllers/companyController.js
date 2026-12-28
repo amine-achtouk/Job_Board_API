@@ -13,13 +13,13 @@ const getCompanyByOwner = catchAsync( async (req, res) =>{
 
 
 const updateCompany = catchAsync( async (req, res) =>{
-    const updateCompany = await companyService.updateCompany(req.company._id, req.body)
+    const updateCompany = await companyService.updateCompany(req.user.id, req.company._id, req.body)
     res.status(200).json({status: 'success',data: { company: updateCompany }})
 })
 
 
 const deleteCompany = catchAsync( async (req, res) =>{
-    const deleteCompany = await companyService.deleteCompany(req.company._id)
+    await companyService.deleteCompany(req.user.id, req.company._id)
     res.status(204).send()
 })
 

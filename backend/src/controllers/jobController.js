@@ -12,12 +12,12 @@ const getJobByCompany = catchAsync(async (req, res) => {
 })
 
 const updateJob = catchAsync(async (req, res) => {
-    const updatedJob = await jobService.updateJob(req.job._id, req.body)
+    const updatedJob = await jobService.updateJob(req.job.company, req.job._id, req.body)
     res.status(200).json({ status: 'success', data: { job: updatedJob } })
 })
 
 const deleteJob = catchAsync(async (req, res) => {
-    await jobService.deleteJob(req.job._id)
+    await jobService.deleteJob(req.job._id, req.job.company)
     res.status(204).send()
 })
 

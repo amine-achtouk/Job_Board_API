@@ -9,8 +9,8 @@ const valid = require('../middlewares/validate')
 router.use(authMiddleware)
 
 router.post('/:id', requireCompanyRole, requireCompanyOwner,valid(createJobSchema), createJob)
-router.get('/:id', requireCompanyRole, requireCompanyOwner,valid(updateJobSchema), getJobByCompany)
-router.patch('/:id/:jobId', requireCompanyRole, requireJobOwner, updateJob)
+router.get('/:id', requireCompanyRole, requireCompanyOwner, getJobByCompany)
+router.patch('/:id/:jobId', requireCompanyRole, requireJobOwner, valid(updateJobSchema), updateJob )
 router.delete('/:id/:jobId', requireCompanyRole, requireJobOwner, deleteJob)
 
 module.exports = router
