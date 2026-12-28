@@ -31,8 +31,9 @@ const deleteCompany = (companyId) =>{
 const getCompanyStats = (ownerId) =>{
     return Company.aggregate([
         { $match: { owner: new mongoose.Types.ObjectId(ownerId) } },
-        { $lookup: { from: 'users', localField: 'owner', foreignField: '_id', as: 'ownerData' }},
-        { $project: { name: 1, location: 1, description: 1, owner: { $arrayElemAt: ['$ownerData', 0] }}}
+        { $lookup: { from: 'users', localField: 'owner', foreignField: '_id', as: 'ownerData' } },
+        { $project: { name: 1, location: 1, description: 1, owner: { $arrayElemAt: ['$ownerData', 0] } } },
+        { $project: { name: 1, location: 1, description: 1, 'owner.username': 1, 'owner.email': 1 } }
     ])
 }
 
